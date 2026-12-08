@@ -8,16 +8,20 @@ import Header from '../components/Header.astro';
 import Section from '../components/Section.astro';
 import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import {
+	CONTACT_TEXT,
 	CURRENT_ROLE,
-	DIRECTION,
 	EDUCATION,
 	EMAIL,
 	EXPERIENCE,
 	GOALS,
+	HERO,
 	LINKEDIN_URL,
 	LOCATION,
-	SERVICES,
+	OPEN_SOURCE,
+	PRACTICES,
+	PRACTICES_INTRO,
 	TECHNOLOGIES,
+	TECHNOLOGIES_INTRO,
 } from '../data/profile';
 import { getPublishedPosts } from '../lib/posts';
 
@@ -34,16 +38,12 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 		<main>
 			<section class="hero">
 				<div class="hero-text">
-					<p class="hello">Soy Antonio Silva</p>
-					<h1 class="gradient-text">Ingeniero del software y desarrollador backend</h1>
-					<p class="role">{CURRENT_ROLE}</p>
-					<p class="direction">{DIRECTION}</p>
-					<p class="lead">
-						Transformo procesos complejos en soluciones eficientes y escalables. Especialista en
-						Django, automatización, APIs y microservicios.
-					</p>
+					<p class="hello">{HERO.hello}</p>
+					<h1 class="gradient-text">{HERO.title}</h1>
+					{HERO.lead.map((paragraph) => <p class="lead">{paragraph}</p>)}
+					<p class="role">{CURRENT_ROLE} · {LOCATION}</p>
 					<div class="actions">
-						<a class="button primary" href={`mailto:${EMAIL}`}>Hablemos</a>
+						<a class="button primary" href={`mailto:${EMAIL}`}>Escríbeme</a>
 						<a class="button" href="/blog">Lee el blog</a>
 						<a class="icon" href={GITHUB_URL} target="_blank" rel="noopener" aria-label="GitHub">
 							<svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true">
@@ -70,17 +70,48 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 				</div>
 			</section>
 
-			<Section id="que-hago" title="Qué hago">
-				<ol class="services">
-					{SERVICES.map((service, index) => (
+			<Section id="como-trabajo" title="Cómo trabajo" intro={PRACTICES_INTRO}>
+				<ol class="practices">
+					{PRACTICES.map((practice, index) => (
 						<li>
 							<span class="number">{String(index + 1).padStart(2, '0')}</span>
-							<h3>{service.title}</h3>
-							<p>{service.text}</p>
+							<h3>{practice.title}</h3>
+							<p>{practice.text}</p>
 						</li>
 					))}
 				</ol>
 			</Section>
+
+			<Section id="open-source" title="Open source">
+				<article class="card open-source">
+					<p class="period">{OPEN_SOURCE.project}</p>
+					<h3>{OPEN_SOURCE.title}</h3>
+					{OPEN_SOURCE.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+					<ul class="chips">{OPEN_SOURCE.facts.map((fact) => <li>{fact}</li>)}</ul>
+					<p>{OPEN_SOURCE.closing}</p>
+					<p class="contact-line">
+						{OPEN_SOURCE.links.map((link) => (
+							<a class="button" href={link.href} target="_blank" rel="noopener">{link.label}</a>
+						))}
+					</p>
+				</article>
+			</Section>
+
+			{posts.length > 0 && (
+				<Section id="blog" title="Últimos artículos">
+					<ul class="posts">
+						{posts.map((post) => (
+							<li class="card">
+								<a href={`/blog/${post.id}/`}>
+									<p class="period"><FormattedDate date={post.data.pubDate} /></p>
+									<h4>{post.data.title}</h4>
+									<p class="place">{post.data.description}</p>
+								</a>
+							</li>
+						))}
+					</ul>
+				</Section>
+			)}
 
 			<Section id="rumbo" title="Hacia dónde voy">
 				<div class="goals">
@@ -123,10 +154,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 				</div>
 			</Section>
 
-			<Section
-				id="tecnologias"
-				title="Tecnologías"
-				>
+			<Section id="tecnologias" title="Tecnologías" intro={TECHNOLOGIES_INTRO}>
 				{TECHNOLOGIES.map((group) => (
 					<>
 						<h3 class="column-title">{group.group}</h3>
@@ -135,29 +163,9 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 				))}
 			</Section>
 
-			{posts.length > 0 && (
-				<Section id="blog" title="Últimos artículos">
-					<ul class="posts">
-						{posts.map((post) => (
-							<li class="card">
-								<a href={`/blog/${post.id}/`}>
-									<p class="period"><FormattedDate date={post.data.pubDate} /></p>
-									<h4>{post.data.title}</h4>
-									<p class="place">{post.data.description}</p>
-								</a>
-							</li>
-						))}
-					</ul>
-				</Section>
-			)}
-
-			<Section id="contacto" title="¡Ponte en contacto conmigo!">
+			<Section id="contacto" title="Contacto">
 				<div class="contact card">
-					<p>
-						Diseño y desarrollo backend que funciona de forma eficiente y a medida del proyecto. Me
-						gusta entender lo complejo, simplificarlo y automatizarlo. Con enfoque en negocio e
-						impacto real.
-					</p>
+					<p>{CONTACT_TEXT}</p>
 					<p class="contact-line">
 						<a class="button primary" href={`mailto:${EMAIL}`}>{EMAIL}</a>
 						<span class="place">{LOCATION}</span>
@@ -195,11 +203,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 	.role {
 		font-family: var(--font-sora);
 		color: var(--accent);
-		margin: 0;
-	}
-	.direction {
-		margin: 0.2rem 0 0;
-		color: rgb(var(--gray));
+		margin: 0 0 1.2rem;
 		font-size: 0.9em;
 	}
 	.lead {
@@ -260,12 +264,12 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 		display: block;
 		border-radius: 50%;
 	}
-	.services {
+	.practices {
 		list-style: none;
 		padding: 0;
 		margin: 0;
 	}
-	.services li {
+	.practices li {
 		display: grid;
 		grid-template-columns: 3rem 1fr 1.3fr;
 		gap: 1.5rem;
@@ -275,14 +279,14 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 		border-radius: 12px;
 		transition: background 0.2s ease;
 	}
-	.services li:hover {
+	.practices li:hover {
 		background: linear-gradient(90deg, #9d00ff, #3d0066);
 	}
-	.services h3 {
+	.practices h3 {
 		font-size: 1.4em;
 		margin: 0;
 	}
-	.services p {
+	.practices p {
 		margin: 0;
 		color: rgb(var(--gray-dark));
 	}
@@ -291,8 +295,27 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 		font-weight: 700;
 		color: var(--accent);
 	}
-	.services li:hover .number {
+	.practices li:hover .number {
 		color: rgb(var(--black));
+	}
+	.open-source {
+		padding: 1.8rem 2rem;
+		border: 1px solid rgb(var(--gray-light));
+		background: linear-gradient(160deg, rgba(157, 0, 255, 18%), var(--surface) 70%);
+	}
+	.open-source h3 {
+		font-size: 1.4em;
+		margin: 0.3rem 0 0.8rem;
+	}
+	.open-source p {
+		color: rgb(var(--gray-dark));
+		max-width: 46em;
+	}
+	.open-source .chips {
+		margin: 1.2rem 0;
+	}
+	.open-source .chips li {
+		background: var(--bg);
 	}
 	.columns {
 		display: grid;
@@ -428,10 +451,10 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 		.hero h1 {
 			font-size: 2.4em;
 		}
-		.services li {
+		.practices li {
 			grid-template-columns: 2.5rem 1fr;
 		}
-		.services p {
+		.practices p {
 			grid-column: 2;
 		}
 	}
