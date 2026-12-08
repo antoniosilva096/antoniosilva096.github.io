@@ -8,7 +8,17 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
 	site: 'https://soyantoniosilva.com',
 	integrations: [mdx(), sitemap()],
+	markdown: {
+		shikiConfig: { theme: 'github-dark' },
+	},
 	fonts: [
+		{
+			provider: fontProviders.fontsource(),
+			name: 'Sora',
+			cssVariable: '--font-sora',
+			weights: [400, 600, 700],
+			fallbacks: ['sans-serif'],
+		},
 		{
 			provider: fontProviders.local(),
 			name: 'Atkinson',
