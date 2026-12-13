@@ -1,11 +1,24 @@
 ---
 import { GITHUB_URL } from '../consts';
 
+const REPO_URL = `${GITHUB_URL}/antoniosilva096.github.io`;
+
 const today = new Date();
 ---
 
 <footer>
 	&copy; {today.getFullYear()} Antonio Silva
+	<p class="made">
+		Hecho con
+		<svg class="heart" viewBox="0 0 24 24" width="16" height="16" role="img" aria-label="amor">
+			<path
+				fill="currentColor"
+				d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.5 6.7 4.5c2.2 0 3.8 1.3 5.3 3.1 1.5-1.8 3.1-3.1 5.3-3.1 3.8 0 5.8 4.1 4.3 7.4C19.5 16.4 12 21 12 21z"
+			></path>
+		</svg>
+		y <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>{' '}·{' '}
+		<a href={REPO_URL} target="_blank" rel="noopener">ver el código</a>
+	</p>
 	<div class="social-links">
 		<a href={GITHUB_URL} target="_blank" rel="noopener">
 			<span class="sr-only">GitHub de Antonio Silva</span>
@@ -21,6 +34,40 @@ const today = new Date();
 		background: linear-gradient(var(--gray-gradient)) no-repeat;
 		color: rgb(var(--gray));
 		text-align: center;
+	}
+	.made {
+		margin: 0.4em 0 0;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.8em;
+	}
+	.made a {
+		color: var(--accent);
+		text-decoration: none;
+	}
+	.made a:hover {
+		text-decoration: underline;
+	}
+	.heart {
+		margin: 0 0.3em;
+		vertical-align: -0.15em;
+		color: var(--accent);
+		animation: beat 1.6s ease-in-out infinite;
+	}
+	@keyframes beat {
+		0%,
+		60%,
+		100% {
+			transform: scale(1);
+		}
+		15%,
+		35% {
+			transform: scale(1.25);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.heart {
+			animation: none;
+		}
 	}
 	.social-links {
 		display: flex;
