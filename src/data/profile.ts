@@ -18,25 +18,30 @@ export const PRACTICES_INTRO = 'Lo que aporto a un equipo de backend.';
 export const PRACTICES = [
 	{
 		title: 'Modelado de dominio',
-		text: 'Convierto reglas de negocio complejas en modelos de dominio claros, que el resto del sistema puede usar sin conocer cada detalle.',
+		text: 'Convierto reglas de negocio complejas en modelos claros. Por ejemplo, las condiciones comerciales de las empresas en Wenea Pro: tramos de volumen, grupos de estaciones con prioridad entre ellos y casos especiales, en un modelo que el resto del sistema usa sin conocer cada detalle.',
 	},
 	{
 		title: 'Contratos de API entre equipos',
-		text: 'Diseño APIs pensando en los equipos que las consumen. Antes de implementar, dejo por escrito las decisiones y sus trade-offs.',
+		text: 'Diseño APIs para los equipos que las consumen, como la web, la app o el roaming, y las hago crecer sin romperlas. Antes de implementar, dejo por escrito las decisiones y sus trade-offs.',
 	},
 	{
 		title: 'Entregas pequeñas y rollout seguro',
-		text: 'Parto los cambios grandes en entregas pequeñas que se pueden revisar con calma y desplegar sin cortar el servicio.',
+		text: 'Parto los cambios grandes en entregas pequeñas que se revisan solas. La nueva autorización de cargas de empresa salió en seis entregas, detrás de una feature flag y sin romper la API antigua.',
 	},
 	{
 		title: 'Fiabilidad y concurrencia',
-		text: 'Diseño pensando en lo que pasa en producción: concurrencia, tiempos de respuesta y fallos. Mido antes de optimizar.',
+		text: 'Diseño pensando en producción. Cuando el recálculo mensual de un cliente grande superó el tiempo de una petición, lo pasé a asíncrono y protegí el guardado para que dos cálculos a la vez no pisen el resultado.',
 	},
 	{
-		title: 'Revisar, explicar y mejorar el proceso',
-		text: 'Reviso código, explico el porqué de cada decisión y mejoro las herramientas y el proceso del equipo. Antes de todo esto fui profesor de programación.',
+		title: 'IA en el flujo de ingeniería',
+		text: 'Trabajo con agentes de IA: yo diseño y escribo la especificación, los agentes implementan y verifican, y yo reviso antes de producción. Parte de mi trabajo es mejorar ese entorno para que cada error se convierta en una regla.',
+	},
+	{
+		title: 'Revisar y explicar',
+		text: 'Reviso código y explico el porqué de cada decisión, una costumbre que me viene de años dando clase de programación.',
 	},
 ];
+
 
 // TODO: add the measured before/after figure of the export (it is in the PR) to `facts`.
 export const OPEN_SOURCE = {
@@ -83,35 +88,35 @@ export const EXPERIENCE = [
 		stage: 'Backend',
 		role: 'Senior Software Engineer',
 		place: 'Wenea',
-		note: 'Backend de la plataforma de una red de carga de vehículos eléctricos: modelo de dominio, contratos de API para otros equipos y cambios en producción sin cortar el servicio.',
+		note: 'Backend de la red de carga de vehículos eléctricos de Wenea. Diseñé y construí el motor que calcula cada mes el coste de las cargas de las empresas en Wenea Pro y la autorización de cargas según sus condiciones, y trabajo en pagos, la app y la fiabilidad de la plataforma. He montado un entorno de desarrollo con agentes de IA: yo diseño, los agentes implementan y verifican, y yo reviso antes de producción.',
 	},
 	{
 		period: 'Oct. 2024 – Nov. 2025',
-		stage: 'Cloud',
+		stage: 'Producto',
 		role: 'Software Cloud Engineer',
 		place: 'Sosein S.A. · Remoto',
-		note: 'Cloud en Azure, CI/CD y automatización. Aquí aprendí lo que cuesta desplegar y operar el software una vez escrito.',
+		note: 'Diseñé y construí yo solo, de la idea a producción en Azure, el planificador de plantilla para hoteles de IMP Consultores, con optimización matemática y previsión de demanda, y después la trazabilidad de la leche de Vega e Hijos, con sensores y gemelo digital, y visión artificial para las granjas de CENIT. Aprendí a modelar un problema antes de programarlo y a rehacer la arquitectura cuando deja de escalar.',
 	},
 	{
 		period: 'Abr. – Jun. 2024',
 		stage: 'ERP',
 		role: 'Business Central Developer',
-		place: 'ITCON Iberia, Sevilla · Prácticas',
-		note: 'Prácticas de desarrollo sobre Business Central, el ERP de Microsoft.',
+		place: 'ITCON Iberia S.L., Sevilla · Prácticas',
+		note: 'Prácticas en una consultora de Business Central, con extensiones en AL, adaptaciones a la normativa española y migraciones a la nube. Fue mi primera empresa por dentro, y pedí ir también a las reuniones funcionales y comerciales para entender cómo se vende y se entrega un proyecto.',
 	},
 	{
-		period: 'Oct. 2022 – Abr. 2024',
+		period: '2020 – 2024',
 		stage: 'Docencia',
 		role: 'Profesor de programación',
-		place: 'Mentoor Academy',
-		note: 'Año y medio enseñando a programar. Explicar algo a quien empieza obliga a entenderlo de verdad.',
+		place: 'Por mi cuenta, Academia SGC (cofundador) y Mentoor Academy',
+		note: 'Empecé con clases particulares, cofundé una academia online y acabé en Mentoor Academy enseñando Python, bases de datos, Java y diseño de backend a alumnos de más de 20 universidades y a juniors atascados en su trabajo. Explicar lo mismo cientos de veces me dio una base técnica sólida y la costumbre de hacer sencillo lo complejo.',
 	},
 	{
 		period: 'Oct. 2021 – Sept. 2023',
-		stage: 'Web y sistemas',
-		role: 'Desarrollador web & sysadmin (freelance)',
+		stage: 'Emprender',
+		role: 'Desarrollador freelance · MVP para una startup',
 		place: 'Suministros Vita, Sevilla',
-		note: 'Hacía la web y mantenía los sistemas. Fue la primera vez que respondía yo solo de algo en producción.',
+		note: 'Diseñé y construí yo solo el MVP de un e-commerce con precios ajustados en tiempo real; llegó a vender y la startup cerró su ronda. Aprendí a elegir un stack y defenderlo, a entregar con plazos y presupuesto, y que el valor está en resolver el problema, no en construirlo todo desde cero.',
 	},
 ];
 
