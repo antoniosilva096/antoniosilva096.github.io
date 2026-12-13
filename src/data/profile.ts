@@ -18,7 +18,7 @@ export const PRACTICES_INTRO = 'Lo que aporto a un equipo de backend.';
 export const PRACTICES = [
 	{
 		title: 'Modelado de dominio',
-		text: 'Convierto reglas de negocio complejas en modelos claros. Por ejemplo, las condiciones comerciales de las empresas en Wenea Pro: tramos de volumen, grupos de estaciones con prioridad entre ellos y casos especiales, en un modelo que el resto del sistema usa sin conocer cada detalle.',
+		text: 'Convierto reglas de negocio complejas en modelos claros. Por ejemplo, las condiciones comerciales de las empresas en la aplicación B2B: tramos de volumen, grupos de estaciones con prioridad entre ellos y casos especiales, en un modelo que el resto del sistema usa sin conocer cada detalle.',
 	},
 	{
 		title: 'Contratos de API entre equipos',
@@ -88,14 +88,21 @@ export const EXPERIENCE = [
 		stage: 'Backend',
 		role: 'Senior Software Engineer',
 		place: 'Wenea',
-		note: 'Backend de la red de carga de vehículos eléctricos de Wenea. Diseñé y construí el motor que calcula cada mes el coste de las cargas de las empresas en Wenea Pro y la autorización de cargas según sus condiciones, y trabajo en pagos, la app y la fiabilidad de la plataforma. He montado un entorno de desarrollo con agentes de IA: yo diseño, los agentes implementan y verifican, y yo reviso antes de producción.',
+		note: 'Backend de la red de carga de vehículos eléctricos de Wenea. Diseñé y construí el motor que calcula cada mes el coste de las cargas de las empresas en la aplicación B2B y la autorización de cargas según sus condiciones, y trabajo en pagos, la app y la fiabilidad de la plataforma. He montado un entorno de desarrollo con agentes de IA: yo diseño, los agentes implementan y verifican, y yo reviso antes de producción.',
 	},
 	{
-		period: 'Oct. 2024 – Nov. 2025',
-		stage: 'Producto',
+		period: 'Abr. – Nov. 2025',
+		stage: 'Cloud',
 		role: 'Software Cloud Engineer',
 		place: 'Sosein S.A. · Remoto',
-		note: 'Diseñé y construí yo solo, de la idea a producción en Azure, el planificador de plantilla para hoteles de IMP Consultores, con optimización matemática y previsión de demanda, y después la trazabilidad de la leche de Vega e Hijos, con sensores y gemelo digital, y visión artificial para las granjas de CENIT. Aprendí a modelar un problema antes de programarlo y a rehacer la arquitectura cuando deja de escalar.',
+		note: 'Pasé a responder también de la arquitectura y de la nube. Rehíce el planificador a asíncrono cuando dejó de escalar, le añadí previsión de demanda con machine learning y llevé los despliegues en Azure, de una máquina virtual a App Service, con su CI/CD. Además construí la trazabilidad de la leche de Vega e Hijos, con sensores y gemelo digital, y visión artificial para las granjas de CENIT.',
+	},
+	{
+		period: 'Oct. 2024 – Mar. 2025',
+		stage: 'Producto',
+		role: 'Junior Software Engineer',
+		place: 'Sosein S.A. · Híbrido',
+		note: 'Entré para llevar de la idea al MVP el planificador de plantilla para hoteles de IMP Consultores: modelé en papel las reglas y la optimización matemática y construí yo solo el sistema. En paralelo hice el sistema interno de propuestas y contratos de Sosein.',
 	},
 	{
 		period: 'Abr. – Jun. 2024',
@@ -115,7 +122,7 @@ export const EXPERIENCE = [
 		period: 'Oct. 2021 – Sept. 2023',
 		stage: 'Emprender',
 		role: 'Desarrollador freelance · MVP para una startup',
-		place: 'Suministros Vita, Sevilla',
+		place: 'Vitaelectric, Sevilla',
 		note: 'Diseñé y construí yo solo el MVP de un e-commerce con precios ajustados en tiempo real; llegó a vender y la startup cerró su ronda. Aprendí a elegir un stack y defenderlo, a entregar con plazos y presupuesto, y que el valor está en resolver el problema, no en construirlo todo desde cero.',
 	},
 ];
@@ -125,6 +132,16 @@ export const EDUCATION = [
 		period: 'Sept. 2016 – Jun. 2025',
 		role: 'Grado en Ingeniería Informática – Tecnologías de la Información',
 		place: 'Universidad de Sevilla',
+	},
+	{
+		period: 'Jun. 2025',
+		role: 'TFG: plataforma de algoritmos de recomendación para e-commerce',
+		place: 'Universidad de Sevilla',
+	},
+	{
+		period: 'Jun. 2025',
+		role: 'Inglés B2 · Aptis',
+		place: 'British Council',
 	},
 	{
 		period: 'Sept. 2023 – Jun. 2024',
