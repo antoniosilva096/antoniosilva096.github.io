@@ -17,28 +17,28 @@ export const PRACTICES_INTRO = 'Lo que aporto a un equipo de backend.';
 
 export const PRACTICES = [
 	{
-		title: 'Modelado de dominio',
-		text: 'Convierto reglas de negocio complejas en modelos claros. Por ejemplo, las condiciones comerciales de las empresas en la aplicación B2B: tramos de volumen, grupos de estaciones con prioridad entre ellos y casos especiales, en un modelo que el resto del sistema usa sin conocer cada detalle.',
+		title: 'Arquitectura y modelado de dominio',
+		text: 'Transformo reglas de negocio complejas en modelos de dominio mantenibles. Diseño sistemas con políticas configurables, jerarquías de reglas y resolución de conflictos, evitando que la complejidad se propague por la arquitectura.',
 	},
 	{
-		title: 'Contratos de API entre equipos',
-		text: 'Diseño APIs para los equipos que las consumen, como la web, la app o el roaming, y las hago crecer sin romperlas. Antes de implementar, dejo por escrito las decisiones y sus trade-offs.',
+		title: 'Diseño de APIs e integraciones',
+		text: 'Diseño contratos de API que evolucionan sin romper a sus consumidores. Documento decisiones arquitectónicas, evalúo alternativas y coordino cambios técnicos entre equipos y sistemas externos.',
 	},
 	{
-		title: 'Entregas pequeñas y rollout seguro',
-		text: 'Parto los cambios grandes en entregas pequeñas que se revisan solas. La nueva autorización de cargas de empresa salió en seis entregas, detrás de una feature flag y sin romper la API antigua.',
+		title: 'Evolución de sistemas en producción',
+		text: 'Evoluciono sistemas existentes sin interrumpir su funcionamiento. Descompongo cambios complejos en entregas incrementales, utilizando feature flags y estrategias de retrocompatibilidad para minimizar el riesgo.',
 	},
 	{
-		title: 'Fiabilidad y concurrencia',
-		text: 'Diseño pensando en producción. Cuando el recálculo mensual de un cliente grande superó el tiempo de una petición, lo pasé a asíncrono y protegí el guardado para que dos cálculos a la vez no pisen el resultado.',
+		title: 'Rendimiento, fiabilidad y concurrencia',
+		text: 'Identifico cuellos de botella y rediseño procesos para mejorar su rendimiento. Trabajo con procesamiento asíncrono, concurrencia y consistencia transaccional para preservar la integridad de los datos en producción.',
 	},
 	{
-		title: 'IA en el flujo de ingeniería',
-		text: 'Trabajo con agentes de IA: yo diseño y escribo la especificación, los agentes implementan y verifican, y yo reviso antes de producción. Parte de mi trabajo es mejorar ese entorno para que cada error se convierta en una regla.',
+		title: 'Ingeniería asistida por IA',
+		text: 'Integro agentes de IA en el ciclo de desarrollo mediante especificaciones técnicas, automatización y mecanismos de verificación, manteniendo el control sobre la arquitectura y la calidad del código.',
 	},
 	{
-		title: 'Revisar y explicar',
-		text: 'Reviso código y explico el porqué de cada decisión, una costumbre que me viene de años dando clase de programación.',
+		title: 'Comunicación y liderazgo técnico',
+		text: 'Defiendo decisiones técnicas con argumentos, comparto conocimiento y realizo revisiones de código orientadas a mejorar tanto el sistema como el equipo. Mi experiencia como docente me permite hacer comprensible lo complejo.',
 	},
 ];
 
