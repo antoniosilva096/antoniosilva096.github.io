@@ -88,7 +88,7 @@ export const EXPERIENCE = [
 		stage: 'Backend',
 		role: 'Senior Software Engineer',
 		place: 'Wenea',
-		note: 'Backend de la red de carga de vehículos eléctricos de Wenea. Diseñé y construí el motor que calcula cada mes el coste de las cargas de las empresas en la aplicación B2B y la autorización de cargas según sus condiciones, y trabajo en pagos, la app y la fiabilidad de la plataforma. He montado un entorno de desarrollo con agentes de IA: yo diseño, los agentes implementan y verifican, y yo reviso antes de producción.',
+		note: 'Backend de la red de carga de vehículos eléctricos de Wenea.',
 	},
 	{
 		period: 'Abr. – Nov. 2025',
