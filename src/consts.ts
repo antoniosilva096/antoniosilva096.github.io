@@ -3,5 +3,5 @@
 
 export const SITE_TITLE = 'Antonio Silva';
 export const SITE_DESCRIPTION =
-	'Antonio Silva, ingeniero de software senior especializado en backend: arquitectura, modelado de dominio, APIs y sistemas fiables en producción. Blog técnico y open source.';
+	'Antonio Silva, ingeniero de software sénior especializado en backend: arquitectura, modelado de dominio, APIs y sistemas fiables en producción. Experiencia y contribuciones open source.';
 export const GITHUB_URL = 'https://github.com/antoniosilva096';

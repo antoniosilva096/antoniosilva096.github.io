@@ -5,9 +5,8 @@ export const LOCATION = 'Salamanca';
 export const CURRENT_EMPLOYER = 'Wenea';
 
 export const HERO = {
-	name: 'Antonio Silva',
-	title: 'Ingeniero de software sénior',
-	focus: 'Diseño sistemas backend preparados para crecer. Cada día exploro nuevas formas de usar la IA y las integro en mi flujo de trabajo.',
+	title: 'Ingeniero de software sénior,',
+	specialty: 'especializado en backend',
 	lead: 'Me gustan los problemas difíciles. Disfruto resolviéndolos y contando después cómo lo he hecho.',
 };
 
@@ -166,4 +165,4 @@ export const TECHNOLOGIES = [
 export const TECHNOLOGIES_INTRO = 'Las herramientas cambian. Estas son las que uso hoy.';
 
 export const CONTACT_TEXT =
-	'Si tu equipo trabaja en problemas de backend difíciles y te apetece hablar de ingeniería, escríbeme.';
+	'Si te apetece hablar de ingeniería, escríbeme.';
