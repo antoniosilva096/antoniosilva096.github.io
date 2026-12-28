@@ -2,15 +2,13 @@ export const EMAIL = 'hola@soyantoniosilva.com';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/antoniosilva096';
 export const LOCATION = 'Salamanca';
 
-export const CURRENT_ROLE = 'Senior Software Engineer en Wenea';
+export const CURRENT_EMPLOYER = 'Wenea';
 
 export const HERO = {
-	hello: 'Soy Antonio Silva',
-	title: 'Ingeniero de software senior, especializado en backend',
-	lead: [
-		'Me gustan los problemas difíciles. Disfruto resolviéndolos y contando después cómo lo he hecho.',
-		'Diseño modelos de dominio y contratos de API, explico los trade-offs de cada decisión técnica y me hago cargo del cambio hasta que funciona en producción.',
-	],
+	name: 'Antonio Silva',
+	title: 'Ingeniero de software sénior',
+	focus: 'Diseño sistemas backend preparados para crecer. Cada día exploro nuevas formas de usar la IA y las integro en mi flujo de trabajo.',
+	lead: 'Me gustan los problemas difíciles. Disfruto resolviéndolos y contando después cómo lo he hecho.',
 };
 
 export const PRACTICES_INTRO = 'Lo que aporto a un equipo de backend.';
