@@ -3,13 +3,7 @@ import { EARLIER_EXPERIENCE, EDUCATION, RECENT_EXPERIENCE } from '../data/profil
 ---
 
 <section class="career" id="trayectoria" aria-labelledby="trayectoria-titulo">
-	<div class="career-heading">
-		<h2 id="trayectoria-titulo"><span class="gradient-text">Trayectoria</span></h2>
-		<nav aria-label="En esta sección">
-			<a href="#experiencia">Experiencia</a>
-			<a href="#formacion">Formación</a>
-		</nav>
-	</div>
+	<h2 id="trayectoria-titulo"><span class="gradient-text">Trayectoria</span></h2>
 
 	<div id="experiencia">
 		<h3>Experiencia</h3>
@@ -88,33 +82,13 @@ import { EARLIER_EXPERIENCE, EDUCATION, RECENT_EXPERIENCE } from '../data/profil
 	#formacion {
 		scroll-margin-top: 7rem;
 	}
-	.career-heading {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: end;
-		justify-content: space-between;
-		gap: 0.5rem 1rem;
-		border-bottom: 1px solid var(--career-divider);
-		margin-bottom: 2rem;
-		padding-bottom: 1rem;
-	}
 	h2 {
 		font-size: 2.2em;
-		margin: 0;
+		border-bottom: 1px solid var(--career-divider);
+		margin: 0 0 2rem;
+		padding-bottom: 1rem;
 	}
-	nav {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem 1rem;
-		font-size: 0.85em;
-	}
-	nav a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		text-underline-offset: 0.25em;
-	}
-	:is(a, summary):focus-visible {
+	summary:focus-visible {
 		outline: 2px solid var(--accent);
 		outline-offset: 4px;
 		border-radius: 2px;
