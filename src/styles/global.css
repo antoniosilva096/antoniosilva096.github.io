@@ -5,13 +5,13 @@
  */
 
 :root {
-	--accent: #b44dff;
+	--accent: #ce99ff;
 	--accent-dark: #8a00e6;
-	--accent-gradient: linear-gradient(90deg, #9d00ff 0%, #c77dff 55%, #eadcff 100%);
+	--accent-gradient: linear-gradient(90deg, #c18bff 0%, #c77dff 55%, #eadcff 100%);
 	--bg: #0b0710;
 	--surface: #170d24;
 	--black: 245, 240, 252;
-	--gray: 168, 155, 184;
+	--gray: 190, 177, 205;
 	--gray-light: 45, 28, 68;
 	--gray-dark: 222, 214, 232;
 	--gray-gradient: #1d0b33, var(--bg);
@@ -148,4 +148,28 @@ hr {
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
+}
+
+:focus-visible {
+	outline: 3px solid #e4c4ff;
+	outline-offset: 3px;
+}
+main :is(a, button, summary) {
+	scroll-margin-block: 7rem 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+	.button, .icon {
+		transition: transform 160ms ease, box-shadow 160ms ease;
+	}
+	.button:hover, .icon:hover {
+		transform: translateY(-1px);
+	}
+}
+@media (forced-colors: active) {
+	.gradient-text {
+		color: CanvasText;
+	}
 }

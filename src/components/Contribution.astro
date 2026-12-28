@@ -1,0 +1,133 @@
+---
+import { OPEN_SOURCE } from '../data/profile';
+---
+
+<section id="open-source" aria-labelledby="contribution-title">
+	<div class="overview">
+		<div>
+			<h2 id="contribution-title">
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+					<circle cx="6" cy="5" r="3" /><circle cx="6" cy="19" r="3" />
+					<path d="M6 8v8M18 8c0 5-12 3-12 8" /><circle cx="18" cy="5" r="3" />
+				</svg>
+				<span>Open source · <span class="project">{OPEN_SOURCE.project}</span></span>
+			</h2>
+			<p class="result">{OPEN_SOURCE.title}</p>
+		</div>
+		<div class="reference">
+			{OPEN_SOURCE.links.map(({ href, label }) => (
+				<a href={href}>{label} <span aria-hidden="true">↗</span></a>
+			))}
+		</div>
+	</div>
+	<details>
+		<summary>Ver detalles de la contribución</summary>
+		{OPEN_SOURCE.paragraphs.map((text) => <p>{text}</p>)}
+		<ul>{OPEN_SOURCE.facts.map((fact) => <li>{fact}</li>)}</ul>
+		<p>{OPEN_SOURCE.closing}</p>
+	</details>
+</section>
+
+<style>
+	section {
+		scroll-margin-top: 7rem;
+		margin-top: 1.25rem;
+		border: 1px solid #55316f;
+		background: linear-gradient(110deg, #211032, #160e21);
+		border-radius: 18px;
+		padding: 1.25rem clamp(1rem, 3vw, 2rem) 0.3rem;
+		font-size: 1.1rem;
+		line-height: 1.5;
+	}
+	.overview, h2, .reference {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+	}
+	.overview {
+		justify-content: space-between;
+	}
+	h2 {
+		text-wrap: balance;
+		font-size: 1rem;
+		font-weight: 600;
+		color: #d3a6ff;
+	}
+	.project {
+		display: inline-block;
+		max-width: 100%;
+	}
+	svg {
+		flex-shrink: 0;
+	}
+	p {
+		margin: 0;
+	}
+	.result {
+		text-wrap: balance;
+		font: 600 clamp(1.3rem, 2.5vw, 1.9rem)/1.25 var(--font-sora);
+		letter-spacing: -0.035em;
+		margin: 0.5rem 0 0.25rem;
+	}
+	.reference a:last-child {
+		background: #502074;
+	}
+	.reference {
+		flex-direction: row;
+		font-size: 0.95rem;
+		flex-shrink: 0;
+	}
+	a, summary {
+		color: #dbb8ff;
+	}
+	.reference a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
+		min-height: 44px;
+		padding: 0 0.8rem;
+		border: 1px solid #9767c1;
+		border-radius: 2rem;
+		color: white;
+		font-weight: bold;
+		text-decoration: none;
+	}
+	.reference a:hover {
+		background: #482568;
+	}
+	details {
+		margin-top: 1rem;
+		border-top: 1px solid #493057;
+		padding-bottom: 0.25rem;
+	}
+	summary {
+		cursor: pointer;
+		font-weight: bold;
+		padding: 0.7rem 0;
+	}
+	summary:hover {
+		color: white;
+	}
+	details p {
+		margin-bottom: 0.8rem;
+		max-width: 76ch;
+	}
+	details[open] {
+		padding-bottom: 1rem;
+	}
+	@media (max-width: 800px) {
+		section {
+			font-size: 1rem;
+			margin-top: 0.5rem;
+		}
+		.overview {
+			display: block;
+		}
+		.reference {
+			flex-direction: row;
+			justify-content: start;
+			flex-wrap: wrap;
+			margin-top: 0.85rem;
+		}
+	}
+</style>

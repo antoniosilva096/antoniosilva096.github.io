@@ -10,37 +10,39 @@ export const HERO = {
 	lead: 'Me gustan los problemas difíciles. Disfruto resolviéndolos y contando después cómo lo he hecho.',
 };
 
-export const PRACTICES_INTRO = 'Lo que aporto a un equipo de backend.';
-
 export const PRACTICES = [
 	{
-		title: 'Arquitectura y modelado de dominio',
-		text: 'Transformo reglas de negocio complejas en modelos de dominio mantenibles. Diseño sistemas con políticas configurables, jerarquías de reglas y resolución de conflictos, evitando que la complejidad se propague por la arquitectura.',
+		icon: 'domain',
+		title: 'Reglas de negocio',
+		text: 'En una tienda con precios dinámicos, al añadir un producto al carrito reservaba las unidades y mantenía el precio durante un tiempo.',
 	},
 	{
-		title: 'Diseño de APIs e integraciones',
-		text: 'Diseño contratos de API que evolucionan sin romper a sus consumidores. Documento decisiones arquitectónicas, evalúo alternativas y coordino cambios técnicos entre equipos y sistemas externos.',
+		icon: 'workflow',
+		title: 'Arquitectura',
+		text: 'En el planificador de hoteles empecé con un cálculo síncrono. Cuando dejó de escalar, lo trasladé a tareas en segundo plano.',
 	},
 	{
-		title: 'Evolución de sistemas en producción',
-		text: 'Evoluciono sistemas existentes sin interrumpir su funcionamiento. Descompongo cambios complejos en entregas incrementales, utilizando feature flags y estrategias de retrocompatibilidad para minimizar el riesgo.',
+		icon: 'delivery',
+		title: 'Entrega en producción',
+		text: 'En Sosein pasé de desplegar contenedores en una máquina virtual a automatizar la entrega en Azure App Service.',
 	},
 	{
-		title: 'Rendimiento, fiabilidad y concurrencia',
-		text: 'Identifico cuellos de botella y rediseño procesos para mejorar su rendimiento. Trabajo con procesamiento asíncrono, concurrencia y consistencia transaccional para preservar la integridad de los datos en producción.',
+		icon: 'performance',
+		title: 'Rendimiento',
+		text: 'Antes de optimizar, reproduzco el problema y mido el coste. Después repito la misma prueba para comparar los resultados.',
 	},
 	{
+		icon: 'communication',
+		title: 'Comunicación técnica',
+		text: 'Como profesor de programación, ayudé a estudiantes y desarrolladores júnior a descomponer problemas complejos en pasos concretos.',
+	},
+	{
+		icon: 'ai',
 		title: 'Ingeniería asistida por IA',
-		text: 'Integro agentes de IA en el ciclo de desarrollo mediante especificaciones técnicas, automatización y mecanismos de verificación, manteniendo el control sobre la arquitectura y la calidad del código.',
+		text: 'Diseño la solución, delego parte de la implementación y las pruebas en agentes y hago una comprobación manual final.',
 	},
-	{
-		title: 'Comunicación y liderazgo técnico',
-		text: 'Defiendo decisiones técnicas con argumentos, comparto conocimiento y realizo revisiones de código orientadas a mejorar tanto el sistema como el equipo. Mi experiencia como docente me permite hacer comprensible lo complejo.',
-	},
-];
+] as const;
 
-
-// TODO: add the measured before/after figure of the export (it is in the PR) to `facts`.
 export const OPEN_SOURCE = {
 	project: 'django-import-export · versión 5.0',
 	title: 'Exportar las filas seleccionadas sin recorrer toda la tabla',
@@ -91,18 +93,26 @@ export const RECENT_EXPERIENCE = [
 	},
 	{
 		company: 'Sosein S.A.',
+		otherWork: 'También desarrollé el sistema de propuestas y contratos de Sosein, la trazabilidad de la leche con sensores y un gemelo digital para Vega e Hijos y un sistema de visión artificial para CENIT.',
 		roles: [
 			{
 				period: 'Abr. – Nov. 2025',
 				role: 'Software Cloud Engineer',
 				mode: 'Remoto',
-				note: 'Pasé a responder también de la arquitectura y de la nube. Rehíce el planificador a asíncrono cuando dejó de escalar, le añadí previsión de demanda con machine learning y llevé los despliegues en Azure, de una máquina virtual a App Service, con su CI/CD. Además construí la trazabilidad de la leche de Vega e Hijos, con sensores y gemelo digital, y visión artificial para las granjas de CENIT.',
+				highlights: [
+					'Cuando el cálculo de turnos para hoteles dejó de escalar, lo pasé a segundo plano con Celery y añadí una previsión de demanda con scikit-learn.',
+					'Migré el despliegue de una máquina virtual a Azure App Service y configuré la integración y entrega continuas.',
+				],
 			},
 			{
 				period: 'Oct. 2024 – Mar. 2025',
 				role: 'Junior Software Engineer',
 				mode: 'Híbrido',
-				note: 'Entré para llevar de la idea al MVP el planificador de plantilla para hoteles de IMP Consultores: modelé en papel las reglas y la optimización matemática y construí yo solo el sistema. En paralelo hice el sistema interno de propuestas y contratos de Sosein.',
+				highlights: [
+					'Desarrollé de principio a fin el MVP del planificador de plantilla para hoteles de IMP Consultores. Partí de un proceso en Excel y lo llevé a Django.',
+					'Modelé los tiempos por tarea y las restricciones de los turnos para calcular la plantilla necesaria y asignar el trabajo.',
+				],
+				decision: 'Dos hoteles con la misma ocupación pueden necesitar plantillas distintas. Limpiar una habitación tras la salida del huésped lleva un tiempo distinto al de una estancia que continúa. Por eso distinguí entradas, salidas y estancias en el cálculo de la carga de trabajo.',
 			},
 		],
 	},
@@ -131,10 +141,11 @@ export const EARLIER_EXPERIENCE = [
 
 export const EDUCATION = [
 	{
-		period: 'Sept. 2016 – Jun. 2025',
+		period: 'Jun. 2025',
 		role: 'Grado en Ingeniería Informática – Tecnologías de la Información',
 		place: 'Universidad de Sevilla',
 		thesis: {
+			url: 'https://github.com/antoniosilva096/tfg_recommender_system',
 			period: 'Jun. 2025',
 			role: 'TFG: plataforma de algoritmos de recomendación para e-commerce',
 		},

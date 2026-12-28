@@ -31,6 +31,16 @@ npm run dev      # http://localhost:4321
 npm run build    # lo mismo que hace la Action antes de publicar
 ```
 
+## Verificación local
+
+```sh
+npx playwright install --with-deps chromium firefox webkit
+npm test
+```
+
+Las pruebas compilan la web y arrancan una vista previa local en el puerto 4329.
+Comprueban la navegación, la formación, los metadatos, la tarjeta social y la accesibilidad con axe.
+
 ## Licencia
 
 El código es libre de reutilizar bajo la licencia MIT. Los textos, la foto y los artículos son

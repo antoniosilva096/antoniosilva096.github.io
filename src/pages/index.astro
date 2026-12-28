@@ -2,11 +2,13 @@
 import { Image } from 'astro:assets';
 import profile from '../assets/profile.png';
 import BaseHead from '../components/BaseHead.astro';
+import Contribution from '../components/Contribution.astro';
 import Career from '../components/Career.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import Reveal from '../components/Reveal.astro';
+import Education from '../components/Education.astro';
+import PracticeIcon from '../components/PracticeIcon.astro';
 import Section from '../components/Section.astro';
 import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import {
@@ -16,13 +18,20 @@ import {
 	HERO,
 	LINKEDIN_URL,
 	LOCATION,
-	OPEN_SOURCE,
 	PRACTICES,
-	PRACTICES_INTRO,
 	TECHNOLOGIES,
 	TECHNOLOGIES_INTRO,
 } from '../data/profile';
 import { getPublishedPosts } from '../lib/posts';
+
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: SITE_TITLE,
+	url: Astro.site,
+	description: SITE_DESCRIPTION,
+	sameAs: [GITHUB_URL, LINKEDIN_URL],
+};
 
 const posts = (await getPublishedPosts()).slice(0, 3);
 ---
@@ -30,12 +39,12 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 <!doctype html>
 <html lang="es">
 	<head>
-		<BaseHead title={`${SITE_TITLE} · Ingeniero de software sénior especializado en backend`} description={SITE_DESCRIPTION} image={profile} />
+		<BaseHead title={`${SITE_TITLE} · Ingeniero de software sénior especializado en backend`} description={SITE_DESCRIPTION} />
+		<script type="application/ld+json" set:html={JSON.stringify(person)} />
 	</head>
 	<body>
-		<Reveal />
 		<Header />
-		<main>
+		<main id="contenido">
 			<section class="hero">
 				<h1>{HERO.title} <span class="gradient-text">{HERO.specialty}</span></h1>
 				<div class="hero-text">
@@ -67,35 +76,26 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 					</div>
 				</div>
 				<div class="hero-photo">
-					<Image src={profile} alt="Foto de Antonio Silva" width={420} height={420} loading="eager" />
+					<Image src={profile} alt="Foto de Antonio Silva" width={420} height={420}
+						widths={[96, 160, 280, 420, 560]}
+						sizes="(max-width: 359px) 72px, (max-width: 735px) clamp(72px, 18vw, 120px), clamp(180px, 23vw, 280px)"
+						loading="eager" fetchpriority="high" />
 				</div>
 			</section>
 
-			<Section id="como-trabajo" title="Cómo trabajo" intro={PRACTICES_INTRO}>
-				<ol class="practices">
-					{PRACTICES.map((practice, index) => (
+			<Contribution />
+			<Career />
+
+			<Section id="como-trabajo" title="Cómo trabajo">
+				<ul class="practices">
+					{PRACTICES.map((practice) => (
 						<li>
-							<span class="number">{String(index + 1).padStart(2, '0')}</span>
+							<span class="symbol"><PracticeIcon name={practice.icon} /></span>
 							<h3>{practice.title}</h3>
 							<p>{practice.text}</p>
 						</li>
 					))}
-				</ol>
-			</Section>
-
-			<Section id="open-source" title="Open source">
-				<article class="card open-source">
-					<p class="period">{OPEN_SOURCE.project}</p>
-					<h3>{OPEN_SOURCE.title}</h3>
-					{OPEN_SOURCE.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-					<ul class="chips">{OPEN_SOURCE.facts.map((fact) => <li>{fact}</li>)}</ul>
-					<p>{OPEN_SOURCE.closing}</p>
-					<p class="contact-line">
-						{OPEN_SOURCE.links.map((link) => (
-							<a class="button" href={link.href} target="_blank" rel="noopener">{link.label}</a>
-						))}
-					</p>
-				</article>
+				</ul>
 			</Section>
 
 			{posts.length > 0 && (
@@ -105,7 +105,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 							<li class="card">
 								<a href={`/blog/${post.id}/`}>
 									<p class="period"><FormattedDate date={post.data.pubDate} /></p>
-									<h4>{post.data.title}</h4>
+									<h3>{post.data.title}</h3>
 									<p class="place">{post.data.description}</p>
 								</a>
 							</li>
@@ -125,8 +125,6 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 				</div>
 			</Section>
 
-			<Career />
-
 			<Section id="tecnologias" title="Tecnologías" intro={TECHNOLOGIES_INTRO}>
 				{TECHNOLOGIES.map((group) => (
 					<>
@@ -136,17 +134,43 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 				))}
 			</Section>
 
+			<Education />
+
 			<Section id="contacto" title="Contacto">
 				<div class="contact card">
 					<p>{CONTACT_TEXT}</p>
 					<p class="contact-line">
 						<a class="button primary" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+						<button class="button copy" type="button" hidden aria-label="Copiar correo" title="Copiar correo">
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+								<rect x="8" y="8" width="13" height="13" rx="2" />
+								<path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" />
+							</svg>
+						</button>
 						<a class="button" href={LINKEDIN_URL}>LinkedIn</a>
+						<a class="button" href={GITHUB_URL}>GitHub</a>
 					</p>
+					<p class="status" role="status"></p>
 				</div>
 			</Section>
 		</main>
 		<Footer />
+		<script>
+			const copy = document.querySelector<HTMLButtonElement>('.copy');
+			const email = document.querySelector('.contact a[href^="mailto:"]')?.textContent;
+			const status = document.querySelector('.contact .status');
+			if (copy && email && status && navigator.clipboard?.writeText) {
+				copy.hidden = false;
+				copy.addEventListener('click', async () => {
+					try {
+						await navigator.clipboard.writeText(email);
+						status.textContent = 'Correo copiado.';
+					} catch {
+						status.textContent = 'Selecciona la dirección para copiarla manualmente.';
+					}
+				});
+			}
+		</script>
 	</body>
 </html>
 
@@ -201,6 +225,9 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 	.networks {
 		gap: 0.25rem;
 	}
+	.button[hidden] {
+		display: none;
+	}
 	.button {
 		display: inline-block;
 		padding: 0.55em 1.4em;
@@ -213,7 +240,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 		font-size: 0.85em;
 	}
 	.button.primary {
-		background: linear-gradient(90deg, #9d00ff, #5a0099);
+		background: linear-gradient(90deg, #8416cd, #5a0099);
 		border-color: transparent;
 	}
 	.button:hover {
@@ -242,60 +269,38 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 		box-shadow: 0 0 0 6px #ffffff08, 0 0 0 7px #ffffff21;
 	}
 	.practices {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 3rem;
 		list-style: none;
 		padding: 0;
 		margin: 0;
 	}
 	.practices li {
 		display: grid;
-		grid-template-columns: 3rem 1fr 1.3fr;
-		gap: 1.5rem;
-		align-items: center;
-		padding: 1.5rem;
+		grid-template-columns: 2rem minmax(0, 1fr);
+		gap: 0.4rem 0.8rem;
+		align-content: start;
+		padding: 1.4rem 0;
 		border-bottom: 1px solid rgb(var(--gray-light));
-		border-radius: 12px;
-		transition: background 0.2s ease;
 	}
-	.practices li:hover {
-		background: linear-gradient(90deg, #9d00ff, #3d0066);
+	.symbol {
+		display: flex;
+		color: #ce99ff;
 	}
-	.practices h3 {
-		font-size: 1.4em;
+	.practices h3, .column-title {
+		font-size: 1.2rem;
+		line-height: 1.35;
 		margin: 0;
 	}
 	.practices p {
+		grid-column: 2;
+		font-size: 1.1rem;
+		line-height: 1.55;
 		margin: 0;
-		color: rgb(var(--gray-dark));
-	}
-	.number {
-		font-family: var(--font-sora);
-		font-weight: 700;
-		color: var(--accent);
-	}
-	.practices li:hover .number {
-		color: rgb(var(--black));
-	}
-	.open-source {
-		padding: 1.8rem 2rem;
-		border: 1px solid rgb(var(--gray-light));
-		background: linear-gradient(160deg, rgba(157, 0, 255, 18%), var(--surface) 70%);
-	}
-	.open-source h3 {
-		font-size: 1.4em;
-		margin: 0.3rem 0 0.8rem;
-	}
-	.open-source p {
-		color: rgb(var(--gray-dark));
-		max-width: 46em;
-	}
-	.open-source .chips {
-		margin: 1.2rem 0;
-	}
-	.open-source .chips li {
-		background: var(--bg);
 	}
 	.column-title {
-		font-size: 1.5em;
+		margin: 1.5rem 0 0.8rem;
 	}
 	.card {
 		background: var(--surface);
@@ -303,7 +308,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 		padding: 1.1rem 1.4rem;
 		margin-bottom: 1rem;
 	}
-	.card h4 {
+	.posts h3 {
 		font-size: 1.05em;
 		margin: 0.2rem 0;
 	}
@@ -324,9 +329,11 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 		background: linear-gradient(160deg, rgba(157, 0, 255, 18%), var(--surface) 70%);
 	}
 	.goal h3 {
-		font-size: 1.25em;
+		font-size: 1.25rem;
 	}
 	.goal p {
+		font-size: 1.1rem;
+		line-height: 1.55;
 		margin: 0;
 		color: rgb(var(--gray-dark));
 	}
@@ -358,6 +365,28 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 	.contact {
 		padding: 2rem;
 	}
+	.contact .button {
+		box-sizing: border-box;
+		min-height: 44px;
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+	.contact .copy {
+		padding: 0;
+		width: 44px;
+		line-height: 0;
+	}
+	.copy {
+		cursor: pointer;
+		background: transparent;
+	}
+	.status {
+		font-size: 1rem;
+		margin: 0;
+	}
+	.contact > p:first-child {
+		margin-top: 0;
+	}
 	.contact-line {
 		display: flex;
 		flex-wrap: wrap;
@@ -365,15 +394,24 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 		align-items: center;
 		margin: 0;
 	}
+	@media (min-width: 1100px) and (max-height: 820px) {
+		.hero {
+			padding: 2rem 0 0;
+			row-gap: 1rem;
+		}
+		.hero h1 {
+			font-size: 4rem;
+		}
+	}
 	@media (max-width: 820px) {
 		.goals {
 			grid-template-columns: 1fr;
 		}
-		.practices li {
-			grid-template-columns: 2.5rem 1fr;
+		.practices {
+			grid-template-columns: 1fr;
 		}
 		.practices p {
-			grid-column: 2;
+			font-size: 1rem;
 		}
 	}
 	@media (max-width: 735px) {
@@ -402,10 +440,32 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 			flex-basis: 100%;
 		}
 		.contact {
-			padding: 1rem;
+			padding: 1rem 0.75rem;
 		}
-		.contact .button {
-			padding-inline: 0.75rem;
+		.contact-line {
+			display: grid;
+			grid-template-columns: calc(50% - 0.3rem) 1fr 44px;
+			gap: 0.6rem;
+			text-align: center;
+		}
+		.contact-line .primary {
+			grid-column: span 2;
+		}
+		.contact-line:has(.copy[hidden]) .primary {
+			grid-column: 1 / -1;
+		}
+		.contact-line a:last-child {
+			grid-column: span 2;
+		}
+		.contact .primary {
+			letter-spacing: -0.02em;
+		}
+		.contact a.button {
+			font-family: var(--font-atkinson);
+			font-size: 1rem;
+			display: grid;
+			place-items: center;
+			padding-inline: 0.25rem;
 		}
 	}
 	@media (max-width: 359px) {

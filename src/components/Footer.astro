@@ -30,14 +30,14 @@ const today = new Date();
 </footer>
 <style>
 	footer {
-		padding: 2em 1em 6em 1em;
+		padding: 2rem 1rem;
 		background: linear-gradient(var(--gray-gradient)) no-repeat;
 		color: rgb(var(--gray));
 		text-align: center;
 	}
 	.made {
 		margin: 0.4em 0 0;
-		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-family: var(--font-atkinson);
 		font-size: 0.8em;
 	}
 	.made a {
@@ -51,23 +51,6 @@ const today = new Date();
 		margin: 0 0.3em;
 		vertical-align: -0.15em;
 		color: var(--accent);
-		animation: beat 1.6s ease-in-out infinite;
-	}
-	@keyframes beat {
-		0%,
-		60%,
-		100% {
-			transform: scale(1);
-		}
-		15%,
-		35% {
-			transform: scale(1.25);
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.heart {
-			animation: none;
-		}
 	}
 	.social-links {
 		display: flex;
@@ -76,6 +59,10 @@ const today = new Date();
 		margin-top: 1em;
 	}
 	.social-links a {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
 		text-decoration: none;
 		color: rgb(var(--gray));
 	}

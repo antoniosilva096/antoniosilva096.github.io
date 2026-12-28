@@ -7,6 +7,7 @@ const onBlog = Astro.url.pathname.startsWith('/blog');
 ---
 
 <header>
+	<a class="skip" href="#contenido">Saltar al contenido</a>
 	<nav aria-label="Principal">
 		<a class="brand" href="/">{SITE_TITLE}</a>
 		<div class="links">
@@ -26,7 +27,7 @@ const onBlog = Astro.url.pathname.startsWith('/blog');
 	}));
 
 	function highlightSection() {
-		const marker = Math.max(144, window.innerHeight * 0.3);
+		const marker = Math.min(200, Math.max(144, window.innerHeight * 0.3));
 		const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
 		for (const { link, section } of targets) {
 			if (!section) continue;
@@ -52,6 +53,18 @@ const onBlog = Astro.url.pathname.startsWith('/blog');
 		position: sticky;
 		top: 0;
 		z-index: 10;
+	}
+	.skip {
+		position: absolute;
+		top: 0.5rem;
+		left: 1rem;
+		background: var(--surface);
+		min-height: 44px;
+		padding-inline: 1rem;
+		transform: translateY(-150%);
+	}
+	.skip:focus {
+		transform: none;
 	}
 	nav, .links, a {
 		display: flex;

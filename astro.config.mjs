@@ -16,7 +16,7 @@ export default defineConfig({
 			provider: fontProviders.fontsource(),
 			name: 'Sora',
 			cssVariable: '--font-sora',
-			weights: [400, 600, 700],
+			weights: [600, 700],
 			fallbacks: ['sans-serif'],
 		},
 		{

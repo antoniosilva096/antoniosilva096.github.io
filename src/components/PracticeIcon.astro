@@ -1,0 +1,17 @@
+---
+const paths = {
+	domain: 'M12 2 22 7 12 12 2 7Z M2 12l10 5 10-5 M2 17l10 5 10-5',
+	workflow: 'M3 3h7v7H3z M14 14h7v7h-7z M6.5 10v4a3.5 3.5 0 0 0 3.5 3.5h4',
+	delivery: 'M3 5h18v13H3z M8 21h8 M9 11l2 2 4-4',
+	performance: 'M4 19a10 10 0 1 1 16 0H4Z M12 14l5-6 M6 13h1 M12 7V6 M17 13h1',
+	ai: 'M4 7h16v13H4z M12 7V3H9 M8 12v1 M16 12v1 M10 17h4 M2 12v3 M22 12v3',
+	communication: 'M3 4h18v13H9l-6 4Z M7 9h10 M7 13h6',
+};
+interface Props {
+	name: keyof typeof paths;
+}
+---
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+	stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+	<path d={paths[Astro.props.name]} />
+</svg>

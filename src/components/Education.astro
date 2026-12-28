@@ -1,0 +1,49 @@
+---
+import { EDUCATION } from '../data/profile';
+import Section from './Section.astro';
+---
+
+<Section id="formacion" title="Formación">
+	<ul>
+		{EDUCATION.map(({ role, place, period, thesis }) => (
+			<li>
+				<h3>{role}</h3>
+				<p>{place} <span aria-hidden="true">·</span> <span class="period">{period}</span></p>
+				{thesis && <a href={thesis.url}>{thesis.role}&nbsp;<span aria-hidden="true">↗</span></a>}
+			</li>
+		))}
+	</ul>
+</Section>
+
+<style>
+	ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	li {
+		padding: 1.1rem 0;
+		border-bottom: 1px solid rgb(var(--gray-light));
+	}
+	h3 {
+		text-wrap: balance;
+		font-size: 1.13rem;
+		margin: 0;
+	}
+	p, a {
+		font-size: 1rem;
+		margin: 0;
+	}
+	p {
+		color: rgb(var(--gray));
+	}
+	.period {
+		white-space: nowrap;
+	}
+	a {
+		display: inline-block;
+		padding-block: 0.6rem;
+		line-height: 1.6;
+		text-underline-offset: 0.2em;
+	}
+</style>
