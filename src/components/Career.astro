@@ -1,0 +1,267 @@
+---
+import { EARLIER_EXPERIENCE, EDUCATION, RECENT_EXPERIENCE } from '../data/profile';
+---
+
+<section class="career" id="trayectoria" aria-labelledby="trayectoria-titulo">
+	<div class="career-heading">
+		<h2 id="trayectoria-titulo"><span class="gradient-text">Trayectoria</span></h2>
+		<nav aria-label="En esta sección">
+			<a href="#experiencia">Experiencia</a>
+			<a href="#formacion">Formación</a>
+		</nav>
+	</div>
+
+	<div id="experiencia">
+		<h3>Experiencia</h3>
+
+		<div class="employers">
+			{RECENT_EXPERIENCE.map(({ company, roles }) => (
+				<article class="employer">
+					<h4>{company}</h4>
+					<ol>
+						{roles.map(({ role, period, mode, note }) => (
+							<li class="role">
+								<p class="period">{period}{mode && ` · ${mode}`}</p>
+								<div>
+									<h5>{role}</h5>
+									<p class="note">{note}</p>
+								</div>
+							</li>
+						))}
+					</ol>
+				</article>
+			))}
+		</div>
+
+		<div class="earlier">
+			<h4>Otras experiencias</h4>
+			<ul>
+				{EARLIER_EXPERIENCE.map(({ role, place, period, note }) => (
+					<li>
+						<details>
+							<summary>
+								<span class="earlier-title">
+									<strong>{role}</strong>
+									<span class="place">{place}</span>
+								</span>
+								<span class="period">{period}</span>
+							</summary>
+							<p class="note">{note}</p>
+						</details>
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+
+	<div class="education" id="formacion">
+		<h3>Formación</h3>
+		<ul>
+			{EDUCATION.map(({ role, place, period, thesis }) => (
+				<li>
+					<div>
+						<h4>{role}</h4>
+						<p class="place">{place}</p>
+					</div>
+					<p class="period">{period}</p>
+					{thesis && (
+						<div class="thesis">
+							<h5>{thesis.role}</h5>
+							<p class="period">{thesis.period}</p>
+						</div>
+					)}
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.career {
+		--career-divider: rgb(var(--gray-light));
+		max-width: 960px;
+		margin-inline: auto;
+		padding: 4rem 0 1rem;
+	}
+	.career,
+	#experiencia,
+	#formacion {
+		scroll-margin-top: 7rem;
+	}
+	.career-heading {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		border-bottom: 1px solid var(--career-divider);
+		margin-bottom: 2rem;
+		padding-bottom: 1rem;
+	}
+	h2 {
+		font-size: 2.2em;
+		margin: 0;
+	}
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1rem;
+		font-size: 0.85em;
+	}
+	nav a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		text-underline-offset: 0.25em;
+	}
+	:is(a, summary):focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 4px;
+		border-radius: 2px;
+	}
+	h3 {
+		font-size: 1.5em;
+		margin-bottom: 1rem;
+	}
+	h4 {
+		font-size: 1.12em;
+		margin: 0;
+	}
+	h5 {
+		font-size: 0.95em;
+		margin: 0;
+	}
+	ol,
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.employers {
+		display: grid;
+		gap: 0.85rem;
+	}
+	.employer {
+		background: var(--surface);
+		border: 1px solid var(--career-divider);
+		border-radius: 14px;
+		padding: clamp(1rem, 3.5vw, 1.65rem);
+	}
+	.employer:first-child {
+		border-color: rgba(180, 77, 255, 45%);
+		background: linear-gradient(110deg, rgba(157, 0, 255, 14%), var(--surface) 66%);
+	}
+	.employer h4 {
+		margin-bottom: 0.9rem;
+	}
+	.role {
+		display: grid;
+		grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+		gap: 0.35rem 1.35rem;
+	}
+	.role + .role {
+		border-top: 1px solid var(--career-divider);
+		margin-top: 1rem;
+		padding-top: 1rem;
+	}
+	.period,
+	.place {
+		color: rgb(var(--gray));
+		font-size: 0.82em;
+		margin: 0;
+	}
+	.period {
+		font-variant-numeric: tabular-nums;
+	}
+	.note {
+		color: rgb(var(--gray-dark));
+		max-width: 67ch;
+		margin: 0.4rem 0 0;
+		font-size: 0.92em;
+	}
+	.earlier {
+		margin-top: 2rem;
+	}
+	.earlier h4 {
+		margin-bottom: 0.65rem;
+	}
+	details,
+	.education li {
+		border-top: 1px solid var(--career-divider);
+	}
+	.earlier ul,
+	.education ul {
+		border-bottom: 1px solid var(--career-divider);
+	}
+	summary {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto 1rem;
+		align-items: center;
+		gap: 0.35rem 1rem;
+		padding: 0.8rem 0;
+		cursor: pointer;
+		list-style: none;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary::after {
+		content: '';
+		width: 0.45rem;
+		height: 0.45rem;
+		justify-self: center;
+		border: solid var(--accent);
+		border-width: 0 2px 2px 0;
+		transform: rotate(45deg);
+	}
+	details[open] summary::after {
+		transform: rotate(225deg);
+	}
+	summary:hover strong {
+		color: var(--accent);
+	}
+	.earlier-title {
+		display: grid;
+		gap: 0.1rem;
+	}
+	.earlier-title strong {
+		color: rgb(var(--black));
+	}
+	details .note {
+		margin-top: 0;
+		padding-bottom: 1rem;
+	}
+	.education {
+		margin-top: clamp(3rem, 7vw, 4.5rem);
+	}
+	.education li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 0.4rem 1rem;
+		padding: 0.95rem 0;
+	}
+	.education .place {
+		margin-top: 0.3rem;
+	}
+	.thesis {
+		grid-column: 1 / -1;
+		border-left: 2px solid var(--accent);
+		padding-left: 0.8rem;
+		margin-top: 0.4rem;
+	}
+	.thesis h5 {
+		margin-bottom: 0.25rem;
+	}
+	@media (max-width: 620px) {
+		.role,
+		.education li {
+			grid-template-columns: 1fr;
+		}
+		summary {
+			grid-template-columns: minmax(0, 1fr) 1rem;
+		}
+		summary::after {
+			grid-area: 1 / 2 / span 2;
+		}
+	}
+</style>

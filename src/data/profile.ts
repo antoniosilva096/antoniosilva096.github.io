@@ -79,46 +79,51 @@ export const GOALS = [
 	},
 ];
 
-// `note` is the one-line takeaway of each stage; an empty note is not rendered.
-export const EXPERIENCE = [
+export const RECENT_EXPERIENCE = [
 	{
-		period: 'Nov. 2025 – hoy',
-		stage: 'Backend',
-		role: 'Senior Software Engineer',
-		place: 'Wenea',
-		note: 'Backend de la red de carga de vehículos eléctricos de Wenea.',
+		company: CURRENT_EMPLOYER,
+		roles: [
+			{
+				period: 'Nov. 2025 – hoy',
+				role: 'Senior Software Engineer',
+				note: 'Backend de la red de carga de vehículos eléctricos de Wenea.',
+			},
+		],
 	},
 	{
-		period: 'Abr. – Nov. 2025',
-		stage: 'Cloud',
-		role: 'Software Cloud Engineer',
-		place: 'Sosein S.A. · Remoto',
-		note: 'Pasé a responder también de la arquitectura y de la nube. Rehíce el planificador a asíncrono cuando dejó de escalar, le añadí previsión de demanda con machine learning y llevé los despliegues en Azure, de una máquina virtual a App Service, con su CI/CD. Además construí la trazabilidad de la leche de Vega e Hijos, con sensores y gemelo digital, y visión artificial para las granjas de CENIT.',
+		company: 'Sosein S.A.',
+		roles: [
+			{
+				period: 'Abr. – Nov. 2025',
+				role: 'Software Cloud Engineer',
+				mode: 'Remoto',
+				note: 'Pasé a responder también de la arquitectura y de la nube. Rehíce el planificador a asíncrono cuando dejó de escalar, le añadí previsión de demanda con machine learning y llevé los despliegues en Azure, de una máquina virtual a App Service, con su CI/CD. Además construí la trazabilidad de la leche de Vega e Hijos, con sensores y gemelo digital, y visión artificial para las granjas de CENIT.',
+			},
+			{
+				period: 'Oct. 2024 – Mar. 2025',
+				role: 'Junior Software Engineer',
+				mode: 'Híbrido',
+				note: 'Entré para llevar de la idea al MVP el planificador de plantilla para hoteles de IMP Consultores: modelé en papel las reglas y la optimización matemática y construí yo solo el sistema. En paralelo hice el sistema interno de propuestas y contratos de Sosein.',
+			},
+		],
 	},
-	{
-		period: 'Oct. 2024 – Mar. 2025',
-		stage: 'Producto',
-		role: 'Junior Software Engineer',
-		place: 'Sosein S.A. · Híbrido',
-		note: 'Entré para llevar de la idea al MVP el planificador de plantilla para hoteles de IMP Consultores: modelé en papel las reglas y la optimización matemática y construí yo solo el sistema. En paralelo hice el sistema interno de propuestas y contratos de Sosein.',
-	},
+];
+
+export const EARLIER_EXPERIENCE = [
 	{
 		period: 'Abr. – Jun. 2024',
-		stage: 'ERP',
 		role: 'Business Central Developer',
 		place: 'ITCON Iberia S.L., Sevilla · Prácticas',
 		note: 'Prácticas en una consultora de Business Central, con extensiones en AL, adaptaciones a la normativa española y migraciones a la nube. Fue mi primera empresa por dentro, y pedí ir también a las reuniones funcionales y comerciales para entender cómo se vende y se entrega un proyecto.',
 	},
 	{
 		period: '2020 – 2024',
-		stage: 'Docencia',
 		role: 'Profesor de programación',
 		place: 'Por mi cuenta, Academia SGC (cofundador) y Mentoor Academy',
 		note: 'Empecé con clases particulares, cofundé una academia online y acabé en Mentoor Academy enseñando Python, bases de datos, Java y diseño de backend a alumnos de más de 20 universidades y a juniors atascados en su trabajo. Explicar lo mismo cientos de veces me dio una base técnica sólida y la costumbre de hacer sencillo lo complejo.',
 	},
 	{
 		period: 'Oct. 2021 – Sept. 2023',
-		stage: 'Emprender',
 		role: 'Desarrollador freelance · MVP para una startup',
 		place: 'Vitaelectric, Sevilla',
 		note: 'Diseñé y construí yo solo el MVP de un e-commerce con precios ajustados en tiempo real; llegó a vender y la startup cerró su ronda. Aprendí a elegir un stack y defenderlo, a entregar con plazos y presupuesto, y que el valor está en resolver el problema, no en construirlo todo desde cero.',
@@ -130,21 +135,20 @@ export const EDUCATION = [
 		period: 'Sept. 2016 – Jun. 2025',
 		role: 'Grado en Ingeniería Informática – Tecnologías de la Información',
 		place: 'Universidad de Sevilla',
-	},
-	{
-		period: 'Jun. 2025',
-		role: 'TFG: plataforma de algoritmos de recomendación para e-commerce',
-		place: 'Universidad de Sevilla',
-	},
-	{
-		period: 'Jun. 2025',
-		role: 'Inglés B2 · Aptis',
-		place: 'British Council',
+		thesis: {
+			period: 'Jun. 2025',
+			role: 'TFG: plataforma de algoritmos de recomendación para e-commerce',
+		},
 	},
 	{
 		period: 'Sept. 2023 – Jun. 2024',
 		role: 'Ingeniería Informática – Programa SICUE',
 		place: 'Universidad Pontificia de Salamanca (UPSA)',
+	},
+	{
+		period: 'Jun. 2025',
+		role: 'Inglés B2 · Aptis',
+		place: 'British Council',
 	},
 ];
 
