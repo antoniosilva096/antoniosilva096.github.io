@@ -71,11 +71,11 @@ export const OPEN_SOURCE = {
 export const GOALS = [
 	{
 		title: 'Arquitectura backend',
-		text: 'Quiero responder de las decisiones técnicas y de arquitectura de servicios backend: modelado de dominio, datos, fiabilidad y contratos entre equipos.',
+		text: 'Este último año he diseñado modelos para reglas de negocio complejas y llevado cambios de API a producción por etapas, manteniendo la compatibilidad. Quiero asumir la responsabilidad técnica de un área de producto y guiar su evolución a lo largo del tiempo.',
 	},
 	{
 		title: 'Liderazgo técnico',
-		text: 'Quiero ayudar a crecer a otros ingenieros con revisiones de código, sesiones de diseño y pair programming, y sacar adelante trabajo que cruza varios equipos.',
+		text: 'Reviso código con mis compañeros, coordino cambios con frontend y he mejorado cómo preparamos los despliegues. Quiero liderar iniciativas en las que participen varios equipos, desde acordar el diseño hasta acompañar la entrega.',
 	},
 ];
 
